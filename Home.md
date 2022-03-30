@@ -59,30 +59,34 @@ Referencing Figure 2, instruction two begins at 0.0014us, where the CPU sends a 
 
  
 
+<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743656-52fc730c-0660-42ba-9809-de14a2ae9d8d.png">
 
- 
 Figure 2: SRAM HIT, with CPU write operation. 
 
- 
+<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743697-02e78fc9-b242-4dd0-9c7a-44a68327d50e.png">
+
 Table 2: Post second instruction SRAM memory contents. 
+
+
+
 
 Instruction 3:  Read command with a “SRAM memory HIT”. No “SDRAM to SRAM write” required. No “SRAM to SDRAM writeback” required. 
 
 Referencing Figure 3, instruction three begins at 0.0124us, where the CPU sends a new address “0001000100000000” as a read instruction. Like instruction two, the tag and index portion of the third instruction address match a valid tag and index value already present in the Tag Registration Table, causing the cache controller to compute a data “HIT”. The cache controller outputs the data associated with the provided address to the CPU completing execution of the third instruction. This can be observed in Table 2 and Figure 3 at 0.0131us, by data contained in the SRAM at the first index location of “10101010” being output by cache controller through the “to_cpu_output[7:0]” output to the CPU. 
- 
+
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743766-7975ec81-667f-454f-afd3-bb831b1b6370.png">
+
 Figure 3: SRAM HIT, CPU read operation. 
+
+
 
 Instruction 4:  Read command with a “SRAM memory HIT”. No “SDRAM to SRAM write” required. No “SRAM to SDRAM writeback” required. 
 
 Referencing Figure 4, instruction four begins at 0.0137us, where the CPU sends a new address “0001000100000010” as a read instruction. This is the exact same instruction type as instruction three, but at a different memory offset location in the SRAM. Consequently, the tag and index portion of the fourth instruction address match a valid tag and index value already present in the Tag Registration Table causing the cache controller to compute a data “HIT”. The cache controller outputs the data associated with the provided address to the CPU completing the execution of the fourth instruction. This can be observed in Table 2 and Figure 4 at 0.0144us, with the data contained in the SRAM at the third index location of “10111011” being output by cache controller through the “to_cpu_output[7:0]” output to the CPU. 
 
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743783-15fc95d3-e8ca-49e9-9781-acef101812f1.png">
 
- 
 Figure 4: SRAM HIT, with CPU read operation.
-
-
-
-
 
 
 
@@ -90,26 +94,32 @@ Instruction 5:  Read command with a “SRAM memory MISS”. “SDRAM to SRAM wri
 
 Referencing Figure 5A, instruction 5 begins at 0.0150us with the CPU providing a read instruction at address “0011001101000110”. Neither the tag nor index portion of the address matches previously stored address data in the Tag Registration Table. Since the index associated with the address is empty in SRAM, determined by the valid bit being set LOW, the cache controller updates the contents of SRAM memory by performing a SDRAM to SRAM write procedure (see Figure 5A to 5E). Comparing Table 2 against Table 5A, it can be observed that after instruction five completes execution, the contents from the SDRAM memory have been copied into SRAM memory at the appropriate location. Furthermore, observable in Figure 5E at 0.0250us, the valid bit and tag parameter in the Tag Registration Table associated with the current index are updated after completion of the SDRAM to SRAM write procedure (see Table 5B).  Finally, the cache controller completes the read instruction by sending data referenced by the address to the CPU and terminating at 0.0261us. 
 
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743853-16ef5991-87f1-4f06-8dfb-e8e4540999ec.png">
 
-
- 
 Figure 5A: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART1
 
- 
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743881-beff8013-da68-43b0-ad29-926c155f8f82.png">
+
 Figure 5B: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART2
 
- 
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743908-7013d807-8c62-4480-a5a8-9431aa8f6099.png">
+
 Figure 5C: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART3
 
- 
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743924-a04a14d9-15f0-4d7a-8efc-4d04083f58d9.png">
+
 Figure 5D: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART4
 
- 
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743946-26fe38b1-961c-41e5-a6bf-ea33df84b210.png">
+
 Figure 5E: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART5
 
- 
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743969-1ec2da4a-5cc1-4e32-a032-e0858bd0dae8.png">
+
 Table 5A: Post fifth instruction SDRAM to SRAM write procedure.
 
+
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743977-4b990163-a40c-4fb2-a018-e09f6a428b67.png">
  
 Table 5B: Post fifth instruction Tag Registration block contents.
 
