@@ -12,41 +12,46 @@ Since this is the first instruction being sent to the cache controller by the CP
 Figure 1A: SRAM miss with SDRAM to SRAM write operation (CPU write operation) PART1 
 
 
+<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743162-d2bd0cf7-2633-4a11-ac1c-edb30ff995b5.png">
 
- 
 Figure 1B: SRAM miss with SDRAM to SRAM write operation (CPU write operation) PART2
 
 
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743190-4df76af0-a7ab-45f3-bc6f-f476cb095d1a.png">
 
-
- 
 Figure 1C: SRAM miss with SDRAM to SRAM write operation (CPU write operation) PART3
 
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743217-9834159a-21fa-4d23-80da-b1d511b12778.png">
 
-
-
-
-
- 
 Figure 1D: SRAM miss with SDRAM to SRAM write operation (CPU write operation) PART4
 
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743242-7d096471-df5c-4fee-a38f-b97cfd10eaab.png">
  
 Table 1A: Pre SDRAM to SRAM write procedure during first instruction. (SRAM empty)
 
+
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743253-245029ee-82f8-40f9-b535-8139ae4a022f.png">
  
 Table 1B: Post SDRAM to SRAM write procedure during first instruction. (Before write operation)
 
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743300-583d6712-64b6-47cb-9f30-383b2b95ce0b.png">
 
  
 Table 1C: SDRAM contents at address 0001000100000000/4352 -> 0001000100011111/4383. (BIN/DEC) 
 
  
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743324-c87259b8-8e24-4c76-b3c1-f4801e25c4cc.png">
+
 Table 1D: Post first instruction SRAM memory content.  
+
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743339-e3b71de2-5fa2-453c-afe0-651536a41d83.png">
 
  
 Table 1E: Pre first instruction Tag Registration block contents. 
 
  
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160743362-3ac6577c-4c1b-4317-a518-8ab165fb2460.png">
+
 Table 1F: Post first instruction Tag Registration block contents.
 
 Instruction 2:  Write command with a “SRAM memory HIT”. No “SDRAM to SRAM write” required. No “SRAM to SDRAM writeback” required. 
