@@ -165,43 +165,45 @@ Figure 7A: SRAM miss, SRAM to SDRAM write operation (CPU read operation) PART 1
 
 <img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160744455-6cfe4c2b-fbc7-4b0d-9a8d-d01378753436.png">
 
-Figure 7B: SRAM miss, SRAM to SDRAM write operation (CPU read operation) PART 2
+Figure 7B: SRAM miss, SRAM to SDRAM write operation (CPU write operation) PART 2
 
 <img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160744466-afd87d5d-586f-4b86-a431-7711706ace0f.png">
  
-Figure 7C: SRAM miss, SRAM to SDRAM write operation (CPU read operation) PART 3
+Figure 7C: SRAM miss, SRAM to SDRAM write operation (CPU write operation) PART 3
 
 <img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160745114-4965ddac-af93-47df-b2c2-150ca1a7ac1d.png">
 
-Figure 7D: SRAM miss, SRAM to SDRAM write operation (CPU read operation) PART 4
+Figure 7D: SRAM miss, SRAM to SDRAM write operation (CPU write operation) PART 4
 
 <img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160745131-acca39b1-d97b-46ba-82bc-098a89f4efde.png">
 
-Figure 7E: SRAM miss, SDRAM to SRAM write operation (CPU read operation) PART 1
+Figure 7E: SRAM miss, SDRAM to SRAM write operation (CPU write operation) PART 1
 
 <img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160745158-ed9b9d7a-4666-498e-9783-de5ca503ef77.png">
 
-Figure 7F: SRAM miss, SDRAM to SRAM write operation (CPU read operation) PART 2
+Figure 7F: SRAM miss, SDRAM to SRAM write operation (CPU write operation) PART 2
 
 <img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160745189-96d06729-0855-4b90-b50b-036d93fc343b.png">
 
-Figure 7G: SRAM miss, SDRAM to SRAM write operation (CPU read operation) PART 3
+Figure 7G: SRAM miss, SDRAM to SRAM write operation (CPU write operation) PART 3
 
 <img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160745209-b84cdc15-edf5-437e-8929-b0e6311ac55b.png">
 
-Figure 7H: SRAM miss, SDRAM to SRAM write operation (CPU read operation) PART 4
+Figure 7H: SRAM miss, SDRAM to SRAM write operation (CPU write operation) PART 4
 
 <img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160745233-48c912fc-8319-49ff-a974-563727c5b151.png">
 
-Figure 7I: SRAM miss, SDRAM to SRAM write operation (CPU read operation) PART 5
+Figure 7I: SRAM miss, SDRAM to SRAM write operation (CPU write operation) PART 5
 
- 
-Table 7A:
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160745515-1cbd596a-2c3b-4510-a83c-454e80bdc7d5.png">
 
- 
-Table 7B: 
+Table 7A: Post seventh instruction SRAM memory contents.
 
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160745523-33ddab59-0f16-497d-a5dc-3cf0762f2392.png">
 
+Table 7B: Post seventh instruction Tag Registration block contents.
+
+***
 
 Instruction 8:  Read command with a “SRAM memory MISS”. “SDRAM to SRAM write” required.  “SRAM to SDRAM writeback” required. 
 
