@@ -1,0 +1,236 @@
+
+Cache Controller Simulation Results:
+
+Note clock period -> 100ns.
+
+Instruction 1:  Write command with a “SRAM memory MISS” and “SDRAM to SRAM memory write” required. No “SRAM to SDRAM writeback” required. 
+
+Since this is the first instruction being sent to the cache controller by the CPU, the Tag Registration Block and similarly the SRAM are empty (see Table 1A and Table 1F). The Tag Registration Block stores the “Tag” portion of the address from bit 15 down to bit 8. This part of the address is required to reference the main memory, however, for SRAM operation, we require only reference based off bits 7 down to 5 of the address known as the index. Consequently, the SRAM has 8 memory slots referenced by the index, where each slot corresponds to 32 bytes addressed by the remaining bits of the address from bits 4 down to 0 known as the “offset”. This gives the SRAM a total size of 255 bytes and similarly gives 255 memory spots of 8-bit data. Furthermore, it should be noted that since the CPU is addressing with 16 bits and processing 8-bit data the main memory has 65535 index location with a total size of 65535 bytes. Since this first command is a write command, data is provided by the CPU to update the main memory. The CPU does not directly interact with main SDRAM memory, but through high-speed intermediary SRAM memory. Consequently, the SRAM memory must first be updated with the appropriate data from the SDRAM before the CPU can modify any information. Data at the address provided by the CPU is fetched from the SDRAM (see Table 1C) and brought into the SRAM at the appropriate index location (see Table 1F) where the Tag and the validity of the SRAM cache data (sets valid bit flag HIGH) is recorded in the Tag registration table (see Table 3). An entry is determined to be valid after the entire 32-byte block is transferred from SDRAM to SRAM (see Figure 1D @ 0.0106us). When the current task segment ends or is interrupted all valid bits for all index position in the SRAM become invalid. This mechanism prevents erroneous data from being sent to the CPU from previously loaded data in the cache that is irrelevant for the current task. However, it should be noted that invalidation of cached data is beyond the scope of the project and this demonstration. After the memory block has been updated post SDRAM to SRAM write, data provided by the CPU is written to the specified address in the SRAM. This modifies the data associated with the current address and consequently sets the dirty-bit flag HIGH (see Table 1D Figure 1D @ 0.0107us). This mechanism helps ensure memory coherency by indicating modified data that cannot be overwritten in the SRAM. As a result, all entries with a dirty-bit flag set HIGH must be written back to SDRAM before being overwritten in subsequent instructions. The execution of this first instruction provided by the CPU has been completed by the cache controller and the data provided has been successfully written to memory. 
+
+<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160742587-87bdf020-e774-424c-ad25-ea846ce7805e.png">
+Figure 1A: SRAM miss with SDRAM to SRAM write operation (CPU write operation) PART1 
+
+
+
+ 
+Figure 1B: SRAM miss with SDRAM to SRAM write operation (CPU write operation) PART2
+
+
+
+
+ 
+Figure 1C: SRAM miss with SDRAM to SRAM write operation (CPU write operation) PART3
+
+
+
+
+
+
+ 
+Figure 1D: SRAM miss with SDRAM to SRAM write operation (CPU write operation) PART4
+
+ 
+Table 1A: Pre SDRAM to SRAM write procedure during first instruction. (SRAM empty)
+
+ 
+Table 1B: Post SDRAM to SRAM write procedure during first instruction. (Before write operation)
+
+
+ 
+Table 1C: SDRAM contents at address 0001000100000000/4352 -> 0001000100011111/4383. (BIN/DEC) 
+
+ 
+Table 1D: Post first instruction SRAM memory content.  
+
+ 
+Table 1E: Pre first instruction Tag Registration block contents. 
+
+ 
+Table 1F: Post first instruction Tag Registration block contents.
+
+Instruction 2:  Write command with a “SRAM memory HIT”. No “SDRAM to SRAM write” required. No “SRAM to SDRAM writeback” required. 
+
+Referencing Figure 2, instruction two begins at 0.0014us, where the CPU sends a new address “0001000100000010” with data “10111011” as a write instruction. Since the tag and index portion of the second instruction address match the tag and index value of the first instruction currently present in the Tag Registration Table, the cache controller computes a data “HIT” (see Table 1D and 1F). This signifies that the 32-byte block of data associated with the current address already exist in the SRAM. As a result, the cache controller doesn’t need to update the SRAM memory contents from main SDRAM memory or copy back modified SRAM data to the SDRAM before overwriting the current index location. Consequently, the cache controller simply takes the data provided by the CPU and updates the SRAM contents at the appropriate memory offset (see Table 2). Furthermore, the dirty bit associated with the current index is set HIGH, to indicate modified data.  Execution of second instruction is complete with the data provided by the CPU being written to memory. 
+
+ 
+
+
+ 
+Figure 2: SRAM HIT, with CPU write operation. 
+
+ 
+Table 2: Post second instruction SRAM memory contents. 
+
+Instruction 3:  Read command with a “SRAM memory HIT”. No “SDRAM to SRAM write” required. No “SRAM to SDRAM writeback” required. 
+
+Referencing Figure 3, instruction three begins at 0.0124us, where the CPU sends a new address “0001000100000000” as a read instruction. Like instruction two, the tag and index portion of the third instruction address match a valid tag and index value already present in the Tag Registration Table, causing the cache controller to compute a data “HIT”. The cache controller outputs the data associated with the provided address to the CPU completing execution of the third instruction. This can be observed in Table 2 and Figure 3 at 0.0131us, by data contained in the SRAM at the first index location of “10101010” being output by cache controller through the “to_cpu_output[7:0]” output to the CPU. 
+ 
+Figure 3: SRAM HIT, CPU read operation. 
+
+Instruction 4:  Read command with a “SRAM memory HIT”. No “SDRAM to SRAM write” required. No “SRAM to SDRAM writeback” required. 
+
+Referencing Figure 4, instruction four begins at 0.0137us, where the CPU sends a new address “0001000100000010” as a read instruction. This is the exact same instruction type as instruction three, but at a different memory offset location in the SRAM. Consequently, the tag and index portion of the fourth instruction address match a valid tag and index value already present in the Tag Registration Table causing the cache controller to compute a data “HIT”. The cache controller outputs the data associated with the provided address to the CPU completing the execution of the fourth instruction. This can be observed in Table 2 and Figure 4 at 0.0144us, with the data contained in the SRAM at the third index location of “10111011” being output by cache controller through the “to_cpu_output[7:0]” output to the CPU. 
+
+
+ 
+Figure 4: SRAM HIT, with CPU read operation.
+
+
+
+
+
+
+
+Instruction 5:  Read command with a “SRAM memory MISS”. “SDRAM to SRAM write” required. No “SRAM to SDRAM writeback” required. 
+
+Referencing Figure 5A, instruction 5 begins at 0.0150us with the CPU providing a read instruction at address “0011001101000110”. Neither the tag nor index portion of the address matches previously stored address data in the Tag Registration Table. Since the index associated with the address is empty in SRAM, determined by the valid bit being set LOW, the cache controller updates the contents of SRAM memory by performing a SDRAM to SRAM write procedure (see Figure 5A to 5E). Comparing Table 2 against Table 5A, it can be observed that after instruction five completes execution, the contents from the SDRAM memory have been copied into SRAM memory at the appropriate location. Furthermore, observable in Figure 5E at 0.0250us, the valid bit and tag parameter in the Tag Registration Table associated with the current index are updated after completion of the SDRAM to SRAM write procedure (see Table 5B).  Finally, the cache controller completes the read instruction by sending data referenced by the address to the CPU and terminating at 0.0261us. 
+
+
+
+ 
+Figure 5A: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART1
+
+ 
+Figure 5B: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART2
+
+ 
+Figure 5C: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART3
+
+ 
+Figure 5D: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART4
+
+ 
+Figure 5E: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART5
+
+ 
+Table 5A: Post fifth instruction SDRAM to SRAM write procedure.
+
+ 
+Table 5B: Post fifth instruction Tag Registration block contents.
+
+Instruction 6:  Read command with a “SRAM memory MISS”. “SDRAM to SRAM write” required. No “SRAM to SDRAM writeback” required. 
+
+Referencing Figure 6A, instruction six starts at 0.0261us by the CPU sending address “0100010001000100” as a read command. For the current index location, the valid bit is set HIGH, and the dirty bit is set LOW. Furthermore, the tag portion of the address data stored in the Tag Registration Table does not match. An index with a valid bit set HIGH, without a matching tag, indicates old data associated with another address already existing in the SRAM at the current memory location. Consequently, the cache controller must check the dirty bit value to determine if modified data exist at the current index location. Since the dirty bit is set LOW, indicating no data modifications throughout the current 32-byte memory block on SRAM, a simple SDRAM to SRAM write procedure can overwrite and update the contents of the SRAM with data associated with the current address. Although not applicable for this situation, if the dirty bit was set HIGH for the current index, the cache controller would need to first write SRAM contents back to main memory before any new information could be updated on the SRAM to maintain memory coherency. But as can be observed in Figure 6A, the dirty bit is set LOW, indicating that no data modification has been made in prior instructions and old data can be safely overwritten with new data associated with the current address. Referencing Figure 6A-6E, to execution instruction six, the cache controller first overwrites the old data conflicting with the current index where after completion the current tag is updated in the Tag Registration table (see Table 6A and Table 6B). Since this is a read operation, the content at the specified address is then fetched from SRAM and returned to the CPU, where execution of instruction six is complete at 0.0372us. 
+
+
+ 
+Figure 6A: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART 1
+
+
+ 
+Figure 6B: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART 2
+
+ 
+Figure 6C: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART 3
+
+ 
+Figure 6D: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART 4
+
+
+
+
+
+ 
+Figure 6E: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART 5
+
+ 
+Table 6A: Post sixth instruction SRAM memory contents. 
+
+
+ 
+Table 6B: Post sixth instruction Tag Registration block contents.
+
+
+Instruction 7:  Write command with a “SRAM memory MISS”. “SDRAM to SRAM write” required.  “SRAM to SDRAM writeback” required. 
+
+Referencing Figure 7A, instruction seven starts at 0.0372us by the CPU sending address “0101010100000100” as a write command. At current index location, the valid bit is set HIGH, the dirty bit is set HIGH, and the current tag does not match the tag present in the Tag Registration Table. The valid bit set HIGH with the tag values differing signifies that old data exist in the SRAM at the current index location not associated with the current address. Additionally, the dirty bit being set HIGH, indicates that data within the 32-byte memory block has been modified. Consequently, before the SRAM can be updated with data associated with the current address, the cache controller must write back the memory block at the conflicting index from SRAM to SDRAM. Referencing Figure 7A to 7D, the cache controller writes old SRAM data at the conflicting index location back to SDRAM corresponding to the old address. Once the SRAM to SDRAM writeback procedure is complete at 0.0473us, the cache controller sets the dirty bit associated with the index LOW and updates the SRAM with data associated with the current address by performing and SDRAM to SRAM write procedure (see Figure 7D to 7H). After the SDRAM to SRAM write procedure is complete at 0.0573us, the cache controller updates the Tag Registration Table with the current tag and writes data provided by the CPU at the appropriate index in the SRAM (see Table 7A and Table 7B). Furthermore, since data has been modified in SRAM through the write operation, the cache controller sets the dirty it associated with the current index HIGH. Instruction seven completes execution at 0.0580us. 
+
+
+
+
+
+ 
+Figure 7A:
+
+
+ 
+Figure 7B:
+
+ 
+ Figure 7C:
+
+ 
+Figure 7D: 
+
+ 
+Figure 7E:
+
+ 
+Figure 7F:
+
+ 
+Figure 7G:
+
+ 
+Figure 7H:
+
+ 
+Figure 7I:
+
+ 
+Table 7A:
+
+ 
+Table 7B: 
+
+
+
+Instruction 8:  Read command with a “SRAM memory MISS”. “SDRAM to SRAM write” required.  “SRAM to SDRAM writeback” required. 
+
+Referencing Figure 8A, instruction eight starts at 0.0580us by the CPU sending address “0110011000000110” as a read command. At current index location, the valid bit is set HIGH, the dirty bit is set HIGH, and the current tag does not match the tag present in the Tag Registration Table. Consequently, old, modified data is associated with the current index and must be written back to main memory before new data associated with the current address can be updated to SRAM. Observing Figure 8A to 8D, the cache controller writes modified data in the SRAM back to SDRAM at the origin address. After the SRAM to SDRAM write procedure is completion at 0.0682us, the cache controller sets the dirty bit LOW, and proceeds to update the SRAM with data associated with the current address by performing and SDRAM to SRAM write procedure. After the SDRAM to SRAM write operation is complete and the Tag Registration Table has been updated with the current data, the cache controller forwards data associated with the address to the CPU (see Table 8A and Table 8B). Instruction eight completes execution and terminates at 0.0791us. 
+
+
+ 
+Figure 8A:
+
+ 
+Figure 8B:
+
+ 
+Figure 8C:
+
+
+
+
+ 
+Figure 8D:
+
+ 
+Figure 8E:
+ 
+Figure 9F:
+
+
+
+
+
+
+ 
+Figure 8G:
+
+ 
+Figure 8H:
+
+ 
+Figure 8I: 
+
+
+
+
+
+
+ 
+Table 8A:
+
+ 
+Table 8B:
