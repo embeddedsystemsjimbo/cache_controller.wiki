@@ -195,11 +195,11 @@ Figure 7H: SRAM miss, SDRAM to SRAM write operation (CPU write operation) PART 4
 
 Figure 7I: SRAM miss, SDRAM to SRAM write operation (CPU write operation) PART 5
 
-<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160745515-1cbd596a-2c3b-4510-a83c-454e80bdc7d5.png">
+<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160745515-1cbd596a-2c3b-4510-a83c-454e80bdc7d5.png">
 
 Table 7A: Post seventh instruction SRAM memory contents.
 
-<img width="468" alt="image" src="https://user-images.githubusercontent.com/76194492/160745523-33ddab59-0f16-497d-a5dc-3cf0762f2392.png">
+<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160745523-33ddab59-0f16-497d-a5dc-3cf0762f2392.png">
 
 Table 7B: Post seventh instruction Tag Registration block contents.
 
