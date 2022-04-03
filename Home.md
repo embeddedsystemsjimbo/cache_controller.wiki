@@ -4,11 +4,13 @@ Cache Controller Project (Digital Systems)
 ***
 
 Abstract
+
 The objective of this project is to understand the functionality of a cache controller by studying how the processor, Static Random-Access Memory (SRAM) and Synchronous Dynamic Random-Access Memory (SDRAM) interact. The project showcases a system with 256byte SRAM cache, 64kByte main system memory and a simulated processor core to demonstrate how a cached processor reads and writes data between itself and system memory.
 
 ***
 
 Introduction
+
 With the needs for faster and cheaper computers, system designers must balance the need for performance and cost. The concept of cache enables processors to achieve a better performance to cost ratio by keeping frequently used data in expensive high-speed memory and keeping infrequently used data in cheaper low speed memory. If implemented correctly, the advantages of high-speed memory can be maximized, while minimizing the disadvantages such as high cost by offsetting the memory requirements to cheaper SDRAM.
 
 Simulation Results
