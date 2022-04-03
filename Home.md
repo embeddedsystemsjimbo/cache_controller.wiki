@@ -1,5 +1,5 @@
 
-Cache Controller Project (Digital Systems)
+Cache Controller Project (Digital Systems Engineering)
 
 ***
 
