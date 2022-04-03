@@ -16,6 +16,7 @@ With the needs for faster and cheaper computers, system designers must balance t
 ***
 
 Simulation Results
+
 Note clock period -> 100ns.
 
 Instruction 1:  Write command with a “SRAM memory MISS” and “SDRAM to SRAM memory write” required. No “SRAM to SDRAM writeback” required. 
