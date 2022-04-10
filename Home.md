@@ -267,3 +267,8 @@ Table 8A: Post eighth instruction SRAM memory contents
 <img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160748616-0321798f-7b6a-479d-9400-dc23db791a67.png">
 
 Table 8B: Post eighth instruction Tag Registration block contents
+
+***
+
+<img width="1591" alt="cache_controller_state_diagram" src="https://user-images.githubusercontent.com/76194492/162631719-f6533410-71d9-40a0-a2ca-37614861e515.png">
+
