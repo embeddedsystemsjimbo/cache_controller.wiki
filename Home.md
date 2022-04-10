@@ -270,5 +270,6 @@ Table 8B: Post eighth instruction Tag Registration block contents
 
 ***
 
-<img width="1591" alt="cache_controller_state_diagram" src="https://user-images.githubusercontent.com/76194492/162631719-f6533410-71d9-40a0-a2ca-37614861e515.png">
+<img width="1602" alt="Screen Shot 2022-04-10 at 1 38 10 PM" src="https://user-images.githubusercontent.com/76194492/162632136-5009c035-e66e-43db-bf51-4958fd6826d4.png">
+
 
