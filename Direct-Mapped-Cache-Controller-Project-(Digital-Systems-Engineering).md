@@ -14,7 +14,7 @@ With the needs for faster and cheaper computers, system designers must balance t
 
 State Machine 
 
-<img width="1593" alt="Screen Shot 2022-04-11 at 1 43 38 PM" src="https://user-images.githubusercontent.com/76194492/162798637-04c13d4a-481f-425e-9abd-0a86bcadaee5.png">
+<img width="1593" alt="Screen Shot 2022-04-11 at 1 44 57 PM" src="https://user-images.githubusercontent.com/76194492/162798781-36a5a91f-4fab-42e5-9b18-6c6fab87b4b2.png">
 Diagram 1: Cache Controller State Diagram
 
 ***
