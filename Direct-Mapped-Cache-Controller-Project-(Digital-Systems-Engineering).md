@@ -140,31 +140,31 @@ Instruction 6:  Read command with a “SRAM memory MISS”. “SDRAM to SRAM wri
 
 Referencing Figure 6A, instruction six starts at 0.0261us by the CPU sending address “0100010001000100” as a read command. For the current index location, the valid bit is set HIGH, and the dirty bit is set LOW. Furthermore, the tag portion of the address data stored in the Tag Registration Table does not match. An index with a valid bit set HIGH, without a matching tag, indicates old data associated with another address already existing in the SRAM at the current memory location. Consequently, the cache controller must check the dirty bit value to determine if modified data exist at the current index location. Since the dirty bit is set LOW, indicating no data modifications throughout the current 32-byte memory block on SRAM, a simple SDRAM to SRAM write procedure can overwrite and update the contents of the SRAM with data associated with the current address. Although not applicable for this situation, if the dirty bit was set HIGH for the current index, the cache controller would need to first write SRAM contents back to main memory before any new information could be updated on the SRAM to maintain memory coherency. But as can be observed in Figure 6A, the dirty bit is set LOW, indicating that no data modification has been made in prior instructions and old data can be safely overwritten with new data associated with the current address. Referencing Figure 6A-6E, to execution instruction six, the cache controller first overwrites the old data conflicting with the current index where after completion the current tag is updated in the Tag Registration table (see Table 6A and Table 6B). Since this is a read operation, the content at the specified address is then fetched from SRAM and returned to the CPU, where execution of instruction six is complete at 0.0372us. 
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160744173-ba158622-07ff-467d-af1e-d9fb951b9226.png">
+<img width="1556" alt="Screen Shot 2022-04-10 at 9 43 58 PM" src="https://user-images.githubusercontent.com/76194492/162651444-cfd12796-c6dd-43e5-8f82-f7529c19fdfe.png">
 
 Figure 6A: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART 1
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160744192-e18d2918-a61e-4cf4-ba03-5c1a681499c8.png">
+<img width="1556" alt="Screen Shot 2022-04-10 at 9 44 58 PM" src="https://user-images.githubusercontent.com/76194492/162651514-ffa6004a-1620-464c-a1cc-c3feb4516b2b.png">
 
 Figure 6B: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART 2
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160744211-7c845e93-b2df-4b17-8d2b-6ba12e14d77a.png">
+<img width="1556" alt="Screen Shot 2022-04-10 at 9 45 48 PM" src="https://user-images.githubusercontent.com/76194492/162651560-c2cfd808-4ca3-421c-a1bd-506934934f95.png">
 
 Figure 6C: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART 3
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160744227-d75619ed-0989-44dd-bd78-b1100aef8a65.png">
+<img width="1556" alt="Screen Shot 2022-04-10 at 9 49 26 PM" src="https://user-images.githubusercontent.com/76194492/162651827-1c2685fd-6529-49ab-98fc-d2e62ca6d0ef.png">
 
 Figure 6D: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART 4
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160744254-824fac32-49db-4249-8eb9-0ae9254faf18.png">
+<img width="1556" alt="Screen Shot 2022-04-10 at 9 50 41 PM" src="https://user-images.githubusercontent.com/76194492/162651942-8f01ecfd-1cb1-4b3d-9c93-3a062bd75710.png">
 
 Figure 6E: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART 5
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160744275-0c1f9e5e-4ca1-4974-8a18-8fe9177db2ff.png">
+<img width="1547" alt="Screen Shot 2022-04-10 at 9 52 13 PM" src="https://user-images.githubusercontent.com/76194492/162652047-c980ec8c-ee4a-4cdf-810c-03fbd655995c.png">
 
 Table 6A: Post sixth instruction SRAM memory contents. 
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160744285-b532442d-fcbd-4efe-962f-522bb7f05f12.png">
+<img width="1550" alt="Screen Shot 2022-04-10 at 9 53 33 PM" src="https://user-images.githubusercontent.com/76194492/162652167-22be45c3-ff8b-4a3c-b994-b75ec1b4085a.png">
 
 Table 6B: Post sixth instruction Tag Registration block contents.
 
