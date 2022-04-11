@@ -75,11 +75,11 @@ Instruction 2:  Write command with a “SRAM memory HIT”. No “SDRAM to SRAM 
 
 Referencing Figure 2, instruction two begins at 0.0014us, where the CPU sends a new address “0001000100000010” with data “10111011” as a write instruction. Since the tag and index portion of the second instruction address match the tag and index value of the first instruction currently present in the Tag Registration Table, the cache controller computes a data “HIT” (see Table 1D and 1F). This signifies that the 32-byte block of data associated with the current address already exist in the SRAM. As a result, the cache controller doesn’t need to update the SRAM memory contents from main SDRAM memory or copy back modified SRAM data to the SDRAM before overwriting the current index location. Consequently, the cache controller simply takes the data provided by the CPU and updates the SRAM contents at the appropriate memory offset (see Table 2). Furthermore, the dirty bit associated with the current index is set HIGH, to indicate modified data.  Execution of second instruction is complete with the data provided by the CPU being written to memory. 
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743656-52fc730c-0660-42ba-9809-de14a2ae9d8d.png">
+<img width="1543" alt="Screen Shot 2022-04-10 at 9 20 40 PM" src="https://user-images.githubusercontent.com/76194492/162649863-93133584-1d70-4a97-abd6-12ebc2a768e4.png">
 
 Figure 2: SRAM HIT, with CPU write operation. 
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743697-02e78fc9-b242-4dd0-9c7a-44a68327d50e.png">
+<img width="1559" alt="Screen Shot 2022-04-10 at 9 21 31 PM" src="https://user-images.githubusercontent.com/76194492/162649936-cf3e2a20-d996-4425-bdaf-9fe966188eaa.png">
 
 Table 2: Post second instruction SRAM memory contents. 
 
