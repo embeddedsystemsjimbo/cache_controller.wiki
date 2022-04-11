@@ -60,6 +60,7 @@ Table 1C: SDRAM contents at address 0001000100000000/4352 -> 0001000100011111/43
 Table 1D: Post first instruction SRAM memory content.  
 
 <img width="1556" alt="Screen Shot 2022-04-10 at 9 11 48 PM" src="https://user-images.githubusercontent.com/76194492/162649294-d3689366-8704-48a6-8843-c9e6e4d314f0.png">
+
 Table 1E: Pre first instruction Tag Registration block contents. 
 
 <img width="1556" alt="Screen Shot 2022-04-10 at 9 13 08 PM" src="https://user-images.githubusercontent.com/76194492/162649373-96fff546-8de2-4575-a333-03a201298b4c.png">
