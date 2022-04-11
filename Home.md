@@ -15,9 +15,10 @@ With the needs for faster and cheaper computers, system designers must balance t
 
 ***
 
-State Machine Diagram
+State Machine 
 
 <img width="1602" alt="Screen Shot 2022-04-10 at 1 38 10 PM" src="https://user-images.githubusercontent.com/76194492/162632136-5009c035-e66e-43db-bf51-4958fd6826d4.png">
+Diagram 1: State Diagram
 
 ***
 
