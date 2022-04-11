@@ -31,36 +31,34 @@ Figure 1A: SRAM miss with SDRAM to SRAM write operation (CPU write operation) PA
 
 Figure 1B: SRAM miss with SDRAM to SRAM write operation (CPU write operation) PART2
 
-
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743190-4df76af0-a7ab-45f3-bc6f-f476cb095d1a.png">
+<img width="1553" alt="Screen Shot 2022-04-10 at 9 05 33 PM" src="https://user-images.githubusercontent.com/76194492/162648961-03f3c1eb-e817-48b7-8941-d439024def6f.png">
 
 Figure 1C: SRAM miss with SDRAM to SRAM write operation (CPU write operation) PART3
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743217-9834159a-21fa-4d23-80da-b1d511b12778.png">
+<img width="1553" alt="Screen Shot 2022-04-10 at 9 06 50 PM" src="https://user-images.githubusercontent.com/76194492/162649033-252a1227-ae03-4669-ac37-ffeecb24a256.png">
 
 Figure 1D: SRAM miss with SDRAM to SRAM write operation (CPU write operation) PART4
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743242-7d096471-df5c-4fee-a38f-b97cfd10eaab.png">
- 
+<img width="1560" alt="Screen Shot 2022-04-10 at 9 08 06 PM" src="https://user-images.githubusercontent.com/76194492/162649099-bdddc755-8cb6-4db2-841f-ecbdf011928d.png">
+
 Table 1A: Pre SDRAM to SRAM write procedure during first instruction. (SRAM empty)
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743253-245029ee-82f8-40f9-b535-8139ae4a022f.png">
- 
+<img width="1560" alt="Screen Shot 2022-04-10 at 9 09 13 PM" src="https://user-images.githubusercontent.com/76194492/162649157-df3e3575-53c0-4a9b-be59-0165a7ce79cb.png">
+
 Table 1B: Post SDRAM to SRAM write procedure during first instruction. (Before write operation)
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743300-583d6712-64b6-47cb-9f30-383b2b95ce0b.png">
+<img width="1565" alt="Screen Shot 2022-04-10 at 9 10 14 PM" src="https://user-images.githubusercontent.com/76194492/162649203-f9d9af04-9799-4c0f-8232-2ffcdb4e9628.png">
 
 Table 1C: SDRAM contents at address 0001000100000000/4352 -> 0001000100011111/4383. (BIN/DEC) 
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743324-c87259b8-8e24-4c76-b3c1-f4801e25c4cc.png">
+<img width="1556" alt="Screen Shot 2022-04-10 at 9 11 02 PM" src="https://user-images.githubusercontent.com/76194492/162649242-c432bc39-1501-43a3-858b-f603871b4749.png">
 
 Table 1D: Post first instruction SRAM memory content.  
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743339-e3b71de2-5fa2-453c-afe0-651536a41d83.png">
-
+<img width="1556" alt="Screen Shot 2022-04-10 at 9 11 48 PM" src="https://user-images.githubusercontent.com/76194492/162649294-d3689366-8704-48a6-8843-c9e6e4d314f0.png">
 Table 1E: Pre first instruction Tag Registration block contents. 
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743362-3ac6577c-4c1b-4317-a518-8ab165fb2460.png">
+<img width="1556" alt="Screen Shot 2022-04-10 at 9 13 08 PM" src="https://user-images.githubusercontent.com/76194492/162649373-96fff546-8de2-4575-a333-03a201298b4c.png">
 
 Table 1F: Post first instruction Tag Registration block contents.
 
