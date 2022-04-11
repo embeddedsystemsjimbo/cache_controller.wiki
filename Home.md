@@ -109,7 +109,7 @@ Instruction 5:  Read command with a “SRAM memory MISS”. “SDRAM to SRAM wri
 
 Referencing Figure 5A, instruction 5 begins at 0.0150us with the CPU providing a read instruction at address “0011001101000110”. Neither the tag nor index portion of the address matches previously stored address data in the Tag Registration Table. Since the index associated with the address is empty in SRAM, determined by the valid bit being set LOW, the cache controller updates the contents of SRAM memory by performing a SDRAM to SRAM write procedure (see Figure 5A to 5E). Comparing Table 2 against Table 5A, it can be observed that after instruction five completes execution, the contents from the SDRAM memory have been copied into SRAM memory at the appropriate location. Furthermore, observable in Figure 5E at 0.0250us, the valid bit and tag parameter in the Tag Registration Table associated with the current index are updated after completion of the SDRAM to SRAM write procedure (see Table 5B).  Finally, the cache controller completes the read instruction by sending data referenced by the address to the CPU and terminating at 0.0261us. 
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743853-16ef5991-87f1-4f06-8dfb-e8e4540999ec.png">
+<img width="1561" alt="Screen Shot 2022-04-10 at 9 26 23 PM" src="https://user-images.githubusercontent.com/76194492/162650311-70b0ad16-14b4-431c-a9a9-c2a3d9461e56.png">
 
 Figure 5A: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART1
 
