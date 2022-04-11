@@ -225,47 +225,48 @@ Instruction 8:  Read command with a “SRAM memory MISS”. “SDRAM to SRAM wri
 
 Referencing Figure 8A, instruction eight starts at 0.0580us by the CPU sending address “0110011000000110” as a read command. At current index location, the valid bit is set HIGH, the dirty bit is set HIGH, and the current tag does not match the tag present in the Tag Registration Table. Consequently, old, modified data is associated with the current index and must be written back to main memory before new data associated with the current address can be updated to SRAM. Observing Figure 8A to 8D, the cache controller writes modified data in the SRAM back to SDRAM at the origin address. After the SRAM to SDRAM write procedure is completion at 0.0682us, the cache controller sets the dirty bit LOW, and proceeds to update the SRAM with data associated with the current address by performing and SDRAM to SRAM write procedure. After the SDRAM to SRAM write operation is complete and the Tag Registration Table has been updated with the current data, the cache controller forwards data associated with the address to the CPU (see Table 8A and Table 8B). Instruction eight completes execution and terminates at 0.0791us. 
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160748451-95c6a397-c5ee-4339-9420-5048820777e3.png">
+
+<img width="1552" alt="Screen Shot 2022-04-10 at 10 13 30 PM" src="https://user-images.githubusercontent.com/76194492/162653836-6d8248f4-9dbe-44c5-bbc8-0f360c68ce87.png">
 
 Figure 8A: SRAM miss, SRAM to SDRAM write operation (CPU read operation) PART 1
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160748464-6e2eaf95-c5a8-4b5f-a631-307a777c4b01.png">
+<img width="1552" alt="Screen Shot 2022-04-10 at 10 14 36 PM" src="https://user-images.githubusercontent.com/76194492/162653884-ef46347b-f3e2-475f-b9bc-e0cae566302c.png">
 
 Figure 8B: SRAM miss, SRAM to SDRAM write operation (CPU read operation) PART 2
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160748502-9d76a119-63be-47b6-868b-f6d4bc0c15ef.png">
+<img width="1552" alt="Screen Shot 2022-04-10 at 10 15 29 PM" src="https://user-images.githubusercontent.com/76194492/162653951-c03ae2ee-86cb-406e-80b1-57e5e0757a09.png">
 
 Figure 8C: SRAM miss, SRAM to SDRAM write operation (CPU read operation) PART 3
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160748514-72114ba2-b6c1-4028-b58e-18d2d3af5753.png">
+<img width="1552" alt="Screen Shot 2022-04-10 at 10 16 18 PM" src="https://user-images.githubusercontent.com/76194492/162654011-7382a4b9-01bc-4129-8b0d-80a5cb6c335d.png">
 
 Figure 8D: SRAM miss, SRAM to SDRAM write operation (CPU read operation) PART 4
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160748526-4a92ab2d-6557-487d-8e04-149c4a04a534.png">
+<img width="1552" alt="Screen Shot 2022-04-10 at 10 17 07 PM" src="https://user-images.githubusercontent.com/76194492/162654085-910def67-ccfc-4215-aadc-4c6c4a8afd7b.png">
 
 Figure 8E: SRAM miss, SDRAM to SRAM write operation (CPU read operation) PART 1
  
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160748540-62a586f5-1bc6-4055-a8f7-726bcc4a69fb.png">
+<img width="1552" alt="Screen Shot 2022-04-10 at 10 19 18 PM" src="https://user-images.githubusercontent.com/76194492/162654234-73edbc62-dee0-443d-bebe-406a00d2fc9c.png">
 
 Figure 8F: SRAM miss, SDRAM to SRAM write operation (CPU read operation) PART 2
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160748670-4b95392f-c7c0-4425-b2f8-bf75faad42c5.png">
+<img width="1552" alt="Screen Shot 2022-04-10 at 10 20 27 PM" src="https://user-images.githubusercontent.com/76194492/162654329-a744c7a6-5754-4ae8-be92-d8aa8efdb3fb.png">
 
 Figure 8G: SRAM miss, SDRAM to SRAM write operation (CPU read operation) PART 3
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160748576-3fbcb0a8-8d04-4731-a69f-57ff95fe374a.png">
+<img width="1552" alt="Screen Shot 2022-04-10 at 10 21 55 PM" src="https://user-images.githubusercontent.com/76194492/162654431-843bcaa8-2560-4eb7-9404-5de16cc40454.png">
 
 Figure 8H: SRAM miss, SDRAM to SRAM write operation (CPU read operation) PART 4
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160748591-e0faf15a-7f32-4949-b7c3-47ef43103151.png">
+<img width="1552" alt="Screen Shot 2022-04-10 at 10 23 13 PM" src="https://user-images.githubusercontent.com/76194492/162654506-56af328e-9bc8-4efb-bab2-655ad8e9a53b.png">
 
 Figure 8I: SRAM miss, SDRAM to SRAM write operation (CPU read operation) PART 5
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160748600-9fbd9bf3-7788-4a7e-9992-a2526f8b07c1.png">
+<img width="1559" alt="Screen Shot 2022-04-10 at 10 24 14 PM" src="https://user-images.githubusercontent.com/76194492/162654587-29805234-72f8-4130-a689-6eaebf8554b7.png">
 
 Table 8A: Post eighth instruction SRAM memory contents
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160748616-0321798f-7b6a-479d-9400-dc23db791a67.png">
+<img width="1534" alt="Screen Shot 2022-04-10 at 10 24 59 PM" src="https://user-images.githubusercontent.com/76194492/162654664-5c678426-786f-4e5c-bba3-747c147e7124.png">
 
 Table 8B: Post eighth instruction Tag Registration block contents
 
