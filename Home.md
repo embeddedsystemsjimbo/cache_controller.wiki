@@ -113,35 +113,35 @@ Referencing Figure 5A, instruction 5 begins at 0.0150us with the CPU providing a
 
 Figure 5A: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART1
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743881-beff8013-da68-43b0-ad29-926c155f8f82.png">
+<img width="1540" alt="Screen Shot 2022-04-10 at 9 30 28 PM" src="https://user-images.githubusercontent.com/76194492/162650553-3f6a56a6-8c94-427c-94e9-f3c6f7071bb1.png">
 
 Figure 5B: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART2
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743908-7013d807-8c62-4480-a5a8-9431aa8f6099.png">
+<img width="1540" alt="Screen Shot 2022-04-10 at 9 32 02 PM" src="https://user-images.githubusercontent.com/76194492/162650631-3141c32f-43ae-4bc2-9ca9-c69cd0f3a5a4.png">
 
 Figure 5C: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART3
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743924-a04a14d9-15f0-4d7a-8efc-4d04083f58d9.png">
+<img width="1540" alt="Screen Shot 2022-04-10 at 9 33 17 PM" src="https://user-images.githubusercontent.com/76194492/162650688-099958ea-53f6-4354-8e31-bb83be53a35f.png">
 
 Figure 5D: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART4
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743946-26fe38b1-961c-41e5-a6bf-ea33df84b210.png">
+<img width="1540" alt="Screen Shot 2022-04-10 at 9 34 04 PM" src="https://user-images.githubusercontent.com/76194492/162650730-b379ebb5-96aa-4b2a-9453-b39fdec21e6f.png">
 
 Figure 5E: SRAM miss with SDRAM to SRAM write operation (CPU read operation) PART5
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743969-1ec2da4a-5cc1-4e32-a032-e0858bd0dae8.png">
+<img width="1556" alt="Screen Shot 2022-04-10 at 9 35 01 PM" src="https://user-images.githubusercontent.com/76194492/162650787-3a90723d-63c4-4785-9e0d-6c171f82e884.png">
 
 Table 5A: Post fifth instruction SDRAM to SRAM write procedure.
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743977-4b990163-a40c-4fb2-a018-e09f6a428b67.png">
- 
+<img width="1528" alt="Screen Shot 2022-04-10 at 9 36 10 PM" src="https://user-images.githubusercontent.com/76194492/162650906-b93a9970-9b14-4664-9f3f-07cf6fec51ef.png">
+
 Table 5B: Post fifth instruction Tag Registration block contents.
 
 ***
 
 Instruction 6:  Read command with a “SRAM memory MISS”. “SDRAM to SRAM write” required. No “SRAM to SDRAM writeback” required. 
 
-Referencing Figure 6A, instruction six starts at 0.0261us by the CPU sending address “0100010001000100” as a read command. For the current index location, the valid bit is set HIGH, and the dirty bit is set LOW. Furthermore, the tag portion of the address data stored in the Tag Registration Table does not match. An index with a valid bit set HIGH, without a matching tag, indicates old data associated with another address already existing in the SRAM at the current memory location. Consequently, the cache controller must check the dirty bit value to determine if modified data exist at the current index location. Since the dirty bit is set LOW, indicating no data modifications throughout the current 32-byte memory block on SRAM, a simple SDRAM to SRAM write procedure can overwrite and update the contents of the SRAM with data associated with the current address. Although not applicable for this situation, if the dirty bit was set HIGH for the current index, the cache controller would need to first write SRAM contents back to main memory before any new information could be updated on the SRAM to maintain memory coherency. But as can be observed in Figure 6A, the dirty bit is set LOW, indicating that no data modification has been made in prior instructions and old data can be safely overwritten with new data associated with the current address. Referencing Figure 6A-6E, to execution instruction six, the cache controller first overwrites the old data conflicting with the current index where after completion the current tag is updated in the Tag Registration table (see Table 6A and Table 6B). Since this is a read operation, the content at the specified address is then fetched from SRAM and returned to the CPU, where execution of instruction six is complete at 0.0372us. 
+Referencing Figure 6A, instruction six starts at 0.0261us by the CPU sending address “0100010001000100” as a read command. For the current index location, the valid bit is set HIGH, and the dirty bit is set LOW. Furthermore, the tag portion of the address data stored in the Tag Registration Table does not match. An index with a valid bit set HIGH, without a matching tag, indicates old data associated with another address already existing in the SRAM at the current memory location. Consequently, the cache controller must check the dirty bit value to determine if modified data exist at the current index location. Since the dirty bit is set LOW, indicating no data modifications throughout the current 32-byte memory block on SRAM, a simple SDRAM to SRAM write procedure can overwrite and update the contents of the SRAM with data associated with the current address. Although not applicable for this situation, if the dirty bit was set HIGH for the current index, the cache controller would need to first write SRAM contents back to main memory before any new information could be updated on the SRAM to maintain memory coherency. But as can be observed in Figure 6A, the dirty bit is set LOW, indicating that no data modification has been made in prior instructions and old data can be safely overwritten with new data associated with the current address. Referencing Figure6A-6E, to execution instruction six, the cache controller first overwrites the old data conflicting with the current index where after completion the current tag is updated in the Tag Registration table (see Table 6A and Table 6B). Since this is a read operation, the content at the specified address is then fetched from SRAM and returned to the CPU, where execution of instruction six is complete at 0.0372us. 
 
 <img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160744173-ba158622-07ff-467d-af1e-d9fb951b9226.png">
 
