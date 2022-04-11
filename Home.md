@@ -1,5 +1,5 @@
 
-Cache Controller Project (Digital Systems Engineering)
+Direct Mapped Cache Controller Project (Digital Systems Engineering)
 
 ***
 
@@ -12,6 +12,12 @@ The objective of this project is to understand the functionality of a cache cont
 Introduction
 
 With the needs for faster and cheaper computers, system designers must balance the need for performance and cost. The concept of cache enables processors to achieve a better performance to cost ratio by keeping frequently used data in expensive high-speed memory and keeping infrequently used data in cheaper low speed memory. If implemented correctly, the advantages of high-speed memory can be maximized, while minimizing the disadvantages such as high cost by offsetting the memory requirements to cheaper SDRAM.
+
+***
+
+State Machine Diagram
+
+<img width="1602" alt="Screen Shot 2022-04-10 at 1 38 10 PM" src="https://user-images.githubusercontent.com/76194492/162632136-5009c035-e66e-43db-bf51-4958fd6826d4.png">
 
 ***
 
@@ -267,6 +273,6 @@ Table 8B: Post eighth instruction Tag Registration block contents
 
 ***
 
-<img width="1602" alt="Screen Shot 2022-04-10 at 1 38 10 PM" src="https://user-images.githubusercontent.com/76194492/162632136-5009c035-e66e-43db-bf51-4958fd6826d4.png">
+
 
 
