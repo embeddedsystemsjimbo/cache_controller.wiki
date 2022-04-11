@@ -89,7 +89,7 @@ Instruction 3:  Read command with a “SRAM memory HIT”. No “SDRAM to SRAM w
 
 Referencing Figure 3, instruction three begins at 0.0124us, where the CPU sends a new address “0001000100000000” as a read instruction. Like instruction two, the tag and index portion of the third instruction address match a valid tag and index value already present in the Tag Registration Table, causing the cache controller to compute a data “HIT”. The cache controller outputs the data associated with the provided address to the CPU completing execution of the third instruction. This can be observed in Table 2 and Figure 3 at 0.0131us, by data contained in the SRAM at the first index location of “10101010” being output by cache controller through the “to_cpu_output[7:0]” output to the CPU. 
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743766-7975ec81-667f-454f-afd3-bb831b1b6370.png">
+<img width="1549" alt="Screen Shot 2022-04-10 at 9 23 44 PM" src="https://user-images.githubusercontent.com/76194492/162650073-05f05562-c14b-45ac-afe9-b8f21daf5a8f.png">
 
 Figure 3: SRAM HIT, CPU read operation. 
 
@@ -99,7 +99,7 @@ Instruction 4:  Read command with a “SRAM memory HIT”. No “SDRAM to SRAM w
 
 Referencing Figure 4, instruction four begins at 0.0137us, where the CPU sends a new address “0001000100000010” as a read instruction. This is the exact same instruction type as instruction three, but at a different memory offset location in the SRAM. Consequently, the tag and index portion of the fourth instruction address match a valid tag and index value already present in the Tag Registration Table causing the cache controller to compute a data “HIT”. The cache controller outputs the data associated with the provided address to the CPU completing the execution of the fourth instruction. This can be observed in Table 2 and Figure 4 at 0.0144us, with the data contained in the SRAM at the third index location of “10111011” being output by cache controller through the “to_cpu_output[7:0]” output to the CPU. 
 
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/76194492/160743783-15fc95d3-e8ca-49e9-9781-acef101812f1.png">
+<img width="1549" alt="Screen Shot 2022-04-10 at 9 24 49 PM" src="https://user-images.githubusercontent.com/76194492/162650149-0ae42569-8bdd-4b52-9212-861146dc559a.png">
 
 Figure 4: SRAM HIT, with CPU read operation.
 
