@@ -1,6 +1,3 @@
-
-Direct Mapped Cache Controller Project (Digital Systems Engineering)
-
 ***
 
 Abstract
