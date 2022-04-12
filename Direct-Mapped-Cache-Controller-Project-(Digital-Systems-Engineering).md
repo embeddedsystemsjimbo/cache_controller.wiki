@@ -282,5 +282,5 @@ Table 8B: Post eighth instruction Tag Registration block contents
 
 Performance Summary
 
-<img width="1730" alt="Screen Shot 2022-04-12 at 3 08 16 PM" src="https://user-images.githubusercontent.com/76194492/163035775-d709384a-8db1-4af3-a17d-9793a6d41636.png">
+<img width="1730" alt="Screen Shot 2022-04-12 at 3 10 40 PM" src="https://user-images.githubusercontent.com/76194492/163036105-7883f602-d858-4839-a2ea-a99fec97b412.png">
 Table 9: Cache Controller Performance Summary 
