@@ -12,10 +12,17 @@ With the needs for faster and cheaper computers, system designers must balance t
 
 ***
 
+Block Diagram
+
+<img width="1317" alt="Screen Shot 2022-04-12 at 2 28 49 PM" src="https://user-images.githubusercontent.com/76194492/163029436-4521bdb5-22b4-4157-97e9-de7dbdebde70.png">
+Diagram 1: Cache Controller Block Diagram
+
+***
+
 State Machine 
 
 <img width="1593" alt="Screen Shot 2022-04-11 at 1 44 57 PM" src="https://user-images.githubusercontent.com/76194492/162798781-36a5a91f-4fab-42e5-9b18-6c6fab87b4b2.png">
-Diagram 1: Cache Controller State Diagram
+Diagram 2: Cache Controller State Diagram
 
 ***
 
