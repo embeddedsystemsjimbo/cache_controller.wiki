@@ -1,32 +1,32 @@
 ***
 
-Abstract
+## Abstract ##
 
 The objective of this project is to understand the functionality of a cache controller by studying how the processor, Static Random-Access Memory (SRAM) and Synchronous Dynamic Random-Access Memory (SDRAM) interact. The project showcases a system with 256byte SRAM cache, 64kByte main system memory and a simulated processor core to demonstrate how a cached processor reads and writes data between itself and system memory.
 
 ***
 
-Introduction
+## Introduction ##
 
 With the needs for faster and cheaper computers, system designers must balance the need for performance and cost. The concept of cache enables processors to achieve a better performance to cost ratio by keeping frequently used data in expensive high-speed memory and keeping infrequently used data in cheaper low speed memory. If implemented correctly, the advantages of high-speed memory can be maximized, while minimizing the disadvantages such as high cost by offsetting the memory requirements to cheaper SDRAM.
 
 ***
 
-Block Diagram
+## Block Diagram ##
 
 <img width="1317" alt="Screen Shot 2022-04-12 at 2 28 49 PM" src="https://user-images.githubusercontent.com/76194492/163029436-4521bdb5-22b4-4157-97e9-de7dbdebde70.png">
 Diagram 1: Cache Controller Block Diagram
 
 ***
 
-State Machine 
+## State Machine ## 
 
 <img width="1593" alt="Screen Shot 2022-04-11 at 1 44 57 PM" src="https://user-images.githubusercontent.com/76194492/162798781-36a5a91f-4fab-42e5-9b18-6c6fab87b4b2.png">
 Diagram 2: Cache Controller State Diagram
 
 ***
 
-Simulation Results
+## Simulation Results ##
 
 Note clock period -> 100ns.
 
@@ -280,7 +280,7 @@ Table 8B: Post eighth instruction Tag Registration block contents
 
 ***
 
-Performance Summary
+## Performance Summary ##
 
 <img width="1730" alt="Screen Shot 2022-04-12 at 3 10 40 PM" src="https://user-images.githubusercontent.com/76194492/163036105-7883f602-d858-4839-a2ea-a99fec97b412.png">
 Table 9: Cache Controller Performance Summary 
